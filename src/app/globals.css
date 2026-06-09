@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * =====================================================================
+ * PawFood Design System — Tông pastel ấm, dễ thương, hiện đại 2026.
+ * Màu khai báo dạng HSL (không có hsl()) để Tailwind dùng với opacity.
+ * =====================================================================
+ */
+
+@layer base {
+  :root {
+    /* Nền kem ấm, chữ nâu than mềm */
+    --background: 36 60% 99%;
+    --foreground: 24 18% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 24 18% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 18% 18%;
+
+    /* Mint — xanh bạc hà thương hiệu */
+    --primary: 162 58% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Cam đào — accent ấm */
+    --secondary: 18 92% 68%;
+    --secondary-foreground: 20 40% 16%;
+
+    /* Vàng kem — điểm nhấn nhẹ */
+    --accent: 41 96% 78%;
+    --accent-foreground: 30 40% 20%;
+
+    --muted: 36 30% 95%;
+    --muted-foreground: 28 12% 45%;
+
+    --destructive: 0 75% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 150 55% 42%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 30 24% 90%;
+    --input: 30 24% 90%;
+    --ring: 162 58% 45%;
+
+    --shadow-color: 24 40% 50%;
+
+    --radius: 1rem;
+  }
+
+  .dark {
+    /* Dark mode ấm — nền nâu tím đậm, không lạnh */
+    --background: 250 18% 10%;
+    --foreground: 36 30% 94%;
+
+    --card: 250 16% 14%;
+    --card-foreground: 36 30% 94%;
+
+    --popover: 250 16% 14%;
+    --popover-foreground: 36 30% 94%;
+
+    --primary: 162 52% 52%;
+    --primary-foreground: 250 30% 10%;
+
+    --secondary: 18 80% 64%;
+    --secondary-foreground: 20 30% 12%;
+
+    --accent: 41 70% 64%;
+    --accent-foreground: 30 40% 14%;
+
+    --muted: 250 12% 20%;
+    --muted-foreground: 36 14% 65%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 150 50% 50%;
+    --success-foreground: 250 30% 10%;
+
+    --border: 250 12% 22%;
+    --input: 250 12% 24%;
+    --ring: 162 52% 52%;
+
+    --shadow-color: 250 40% 4%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    /* Họa tiết chấm bi mờ dễ thương ở nền */
+    background-image: radial-gradient(
+      hsl(var(--primary) / 0.04) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  /* Cuộn mượt + thanh cuộn bo tròn */
+  html {
+    scroll-behavior: smooth;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-muted-foreground/25;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
+
+@layer components {
+  /* Glassmorphism tinh tế cho header & cart */
+  .glass {
+    @apply bg-background/70 backdrop-blur-xl backdrop-saturate-150;
+    border-bottom: 1px solid hsl(var(--border) / 0.6);
+  }
+
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl;
+    box-shadow: 0 8px 32px -12px hsl(var(--shadow-color) / 0.25);
+  }
+
+  /* Chip danh mục bo tròn lớn */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors;
+  }
+
+  /* Skeleton loading có hiệu ứng quét sáng */
+  .skeleton-shimmer {
+    @apply relative overflow-hidden;
+  }
+  .skeleton-shimmer::after {
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    content: "";
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--foreground) / 0.06),
+      transparent
+    );
+  }
+
+  /* Gradient text cho tiêu đề hero */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .container-app {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+  /* Ẩn scrollbar cho carousel ngang */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
